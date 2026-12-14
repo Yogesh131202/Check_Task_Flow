@@ -25,3 +25,19 @@ Q7. What is the Temporal Dead Zone?
 
 Q8. How does the JavaScript call stack work?
 => Javascript call stack work in LIFO order
+
+
+Q9. Why does getTaskSummary() return a Promise even though you return a normal object inside it?
+=> getTaskSummary uses the async keyword. In JavaScript, an async function always wraps its return value in a resolved Promise and turns any thrown error into a rejected Promise. Returning a plain object still gives callers a Promise, so you use await or .then() to get the object.
+
+Q10. What happens if you remove await from const tasks = await fetchTasks()?
+=> fetchTasks() returns a Promise right away instead of the task array. Without await:
+tasks holds a pending Promise, not the array of tasks.
+tasks.reduce(...) throws TypeError: tasks.reduce is not a function because Promise has no reduce() method.
+The catch block catches that TypeError, logs it, and returns the fallback summary instead of counting tasks.
+
+Q11. What is the difference between Promise.all() and Promise.allSettled()?
+=> Both accept an iterable of Promises and return one Promise, but they handle rejections differently:
+When all succeed: Promise.all() resolves with an array of values in input order. Promise.allSettled() resolves with an array of { status: "fulfilled", value } objects in input order.
+When one or more reject: Promise.all() fails fast and rejects immediately with the first rejection reason. Promise.allSettled() waits for every Promise to finish and returns { status: "fulfilled", value } or { status: "rejected", reason } for each one.
+When to use each: Use Promise.all() when all requests must succeed together (such as loading required page data). Use Promise.allSettled() for independent tasks where partial success is fine and you need every outcome (such as sending batch notifications).

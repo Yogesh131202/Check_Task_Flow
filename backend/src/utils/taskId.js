@@ -9,7 +9,7 @@ export const createTaskIdGenerator = () => {
 export const createTaskManager = () => {
 
     const tasks = [];
-    const taskIdGenerator = CreateTaskIdGenerator();
+    const taskIdGenerator = createTaskIdGenerator();
 
     function addTask(title) {
 
