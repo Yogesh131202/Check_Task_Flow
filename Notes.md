@@ -65,3 +65,20 @@ In addition, browsers enforce nesting/clamping rules (such as a 4 ms minimum del
 
 Q16. What Happens When a Promise Callback Schedules Another Promise Callback
 => When a .then() callback runs, it executes on the call stack. Any .then() or queueMicrotask() scheduled inside it is appended to the end of the microtask queue. The event loop keeps draining the microtask queue until it is completely empty—meaning chained or nested microtasks run before the next macrotask (setTimeout, DOM event, etc.) gets a turn on the call stack.
+
+
+Q17. How is this determined in a regular JavaScript function?
+=> this is determined by how the function is called not where the function is written
+
+Q18. Why don't arrow functions have their own this?
+=> Arrow function use lexical scoping for this to prevent unintended context loss in callbacks
+
+Q19. What is the difference between call(), apply() and bind()?
+=> call and apply execute immediately while bind not , argument format for all is individual coma seprated while for apply its array and for bind individual coma seprated, return type of call and apply is the function result while for bind new function with lock this
+
+Q20. Can you change an arrow function's this using call()?
+=> NO , Because of arrow function don't have there own this binding , call(), Apply(), bind() will completely ignore first argument you pass to them (it is standalone function call).
+
+Q21. What happens to this when an object method is assigned to another variable and called independently?
+=> it loses its connection to the original object and fall back to default bindings
+
