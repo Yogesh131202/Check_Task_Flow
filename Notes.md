@@ -41,3 +41,27 @@ Q11. What is the difference between Promise.all() and Promise.allSettled()?
 When all succeed: Promise.all() resolves with an array of values in input order. Promise.allSettled() resolves with an array of { status: "fulfilled", value } objects in input order.
 When one or more reject: Promise.all() fails fast and rejects immediately with the first rejection reason. Promise.allSettled() waits for every Promise to finish and returns { status: "fulfilled", value } or { status: "rejected", reason } for each one.
 When to use each: Use Promise.all() when all requests must succeed together (such as loading required page data). Use Promise.allSettled() for independent tasks where partial success is fine and you need every outcome (such as sending batch notifications).
+
+Q12. Call Stack and LIFO
+=> The Call Stack is the execution tracker JavaScript uses to keep track of which function is currently running and which functions were called to get there. Each time a function is invoked, a stack frame (containing its local variables, arguments, and return point) is pushed onto the top of the stack; when the function returns, its frame is popped off. Because JavaScript has a single call stack, it runs one function frame at a time.
+LIFO stands for Last-In, First-Out. The most recently pushed function frame is always the first one to finish  
+
+Q13. Microtask Queue vs. Task Queue (Macrotask Queue)
+=> Both are queues holding callbacks waiting to run on the call stack once the current synchronous execution finishes, but they serve different sources and have different priority rules in the event loop:
+Feature	Microtask Queue	Task Queue (Macrotask Queue)
+Typical sources	Promise .then/.catch/.finally, await continuations, queueMicrotask(), MutationObserver	setTimeout(), setInterval(), UI/DOM events (click, input), I/O callbacks
+Drain behavior	Drained completely (including microtasks added while draining) before moving to the next macrotask	Typically one task is taken per event loop tick, then microtasks are checked again
+Priority	Higher priority than pending macrotasks	Lower priority than the microtask queue
+
+Q14. Why a Promise Callback Executes Before setTimeout()
+=> When synchronous code finishes and the call stack becomes empty, the event loop checks the microtask queue before pulling from the task (macrotask) queue. Because .then() callbacks land in the microtask queue and setTimeout() callbacks land in the task queue, all queued Promise callbacks run first—even if setTimeout(..., 0) was called earlier in the code.
+
+Q15. Does setTimeout(callback, 0) Execute Immediately?
+=> No. Passing 0 only sets a minimum delay of 0 ms before the timer callback becomes eligible to enter the task queue. It still waits for:
+The current synchronous code to finish and clear the call stack.
+Any already-queued microtasks to finish draining.
+Any earlier tasks already sitting in the task queue.
+In addition, browsers enforce nesting/clamping rules (such as a 4 ms minimum delay once timers are nested past a certain depth), so 0 means "as soon as possible after current and microtask work," not "right now."
+
+Q16. What Happens When a Promise Callback Schedules Another Promise Callback
+=> When a .then() callback runs, it executes on the call stack. Any .then() or queueMicrotask() scheduled inside it is appended to the end of the microtask queue. The event loop keeps draining the microtask queue until it is completely empty—meaning chained or nested microtasks run before the next macrotask (setTimeout, DOM event, etc.) gets a turn on the call stack.
