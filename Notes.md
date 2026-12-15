@@ -82,3 +82,22 @@ Q20. Can you change an arrow function's this using call()?
 Q21. What happens to this when an object method is assigned to another variable and called independently?
 => it loses its connection to the original object and fall back to default bindings
 
+Q22. What is the difference between map() and forEach()?
+=> The primary difference is their return value and intended purpose: map() creates and returns a new array of transformed elements, while foreach() executes a function for each element for side effects and returns undefined
+
+Q23. Does filter() create a deep copy or shallow copy?
+=> filter create shallow copy of the original array
+
+Q24. What happens if you call reduce() without an initial value?
+=> Calling reduce() without an initial value on an empty array throws a TypeError.
+
+Q25. Why should you avoid mutating React state directly?
+=> React state should be treated as immutable. Mutating an existing object or array can preserve its reference, making state updates harder for React to detect correctly.
+
+Q26. Can you chain filter(), map() and reduce()? Give a TaskFlow example.
+=> Yes, you can chain them together because filter() and map() both return new arrays.
+   const totalPendingHours = tasks
+      .filter((task) => task.status === "pending")
+      .map((task) => task.hours)
+      .reduce((total, hours) => total + hours, 0);
+
