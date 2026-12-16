@@ -82,7 +82,7 @@ export function createTaskManager(seedTasks = []) {
       status: nextStatus,
       priority: nextPriority,
       estimatedHours: nextHours,
-      id: current.id, // Prevent accidental ID overwrite
+      id: current.id, 
     };
 
     tasks = tasks.map((task) => (task.id === id ? updatedTask : task));
@@ -95,7 +95,7 @@ export function createTaskManager(seedTasks = []) {
       return false;
     }
 
-    tasks = tasks.filter((task) => task.id !== id);
+    tasks = tasks.filter((task) => task.id !== id); 
     return true;
   };
 
