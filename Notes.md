@@ -101,3 +101,18 @@ Q26. Can you chain filter(), map() and reduce()? Give a TaskFlow example.
       .map((task) => task.hours)
       .reduce((total, hours) => total + hours, 0);
 
+Q27. How does a closure help protect the task manager's internal data?
+=> The tasks array lives inside createTaskManager's lexical scope. Returned methods close over tasks, while external code has no reference to tasks itself, preventing accidental overwrites or bypassing validation.
+
+Q28. Why should we return copies of task objects instead of the original objects?
+=> Objects in JavaScript are passed and returned by reference. Returning { ...task } prevents a caller from doing task.status = "completed" directly on a returned object and corrupting internal state without going through updateTask().
+
+Q29. What is the difference between Promise.all() and sequential await?
+=> Sequential await runs Promises one after another, waiting for each to settle before starting the next (total time is roughly the sum of durations). Promise.all() starts independent Promises concurrently and resolves once all succeed (total time is roughly the longest single Promise), rejecting immediately if any rejects.
+
+Q30. Why doesn't await block the JavaScript main thread?
+=> await pauses execution of the surrounding async function and yields control back to the event loop so the main thread can handle other tasks (like timers, UI events, or other Promises). Once the awaited Promise settles, the continuation is queued to run.
+
+Q31. Why is reduce() suitable for calculating dashboard statistics?
+=> reduce() folds an entire array into a single summary object in one pass, keeping all metric updates co-located in one place without creating intermediate arrays or scanning the list multiple times.
+
