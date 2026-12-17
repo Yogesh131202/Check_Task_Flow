@@ -7,14 +7,16 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const cloneTask = (task) => ({ ...task });
 
 export function createTaskManager(seedTasks = []) {
- 
-  let tasks = seedTasks.map(cloneTask);
 
-  const getNextId = () => {
-    if (tasks.length === 0) return 1;
-    const maxId = tasks.reduce((max, task) => (task.id > max ? task.id : max), 0);
-    return maxId + 1;
-  };
+ let tasks = seedTasks.map(cloneTask);
+let nextId =
+  tasks.reduce((max, task) => (task.id > max ? task.id : max), 0) + 1;
+
+const generateId = () => {
+  const id = nextId;
+  nextId += 1;
+  return id;
+};
 
   const addTask = ({ title, status = "pending", priority = "medium", estimatedHours = 1 }) => {
     if (typeof title !== "string" || title.trim().length === 0) {
@@ -26,17 +28,18 @@ export function createTaskManager(seedTasks = []) {
     if (!ALLOWED_PRIORITIES.has(priority)) {
       throw new Error(`Invalid priority: ${priority}`);
     }
-    if (typeof estimatedHours !== "number" || Number.isNaN(estimatedHours) || estimatedHours < 0) {
-      throw new Error("estimatedHours must be a non-negative number.");
-    }
+    if (!Number.isFinite(estimatedHours) || estimatedHours < 0) {
+  throw new Error("estimatedHours must be a finite non-negative number.");
+}
 
-    const newTask = {
-      id: getNextId(),
-      title: title.trim(),
-      status,
-      priority,
-      estimatedHours,
-    };
+const newTask = {
+  id: generateId(),
+  title: title.trim(),
+  status,
+  priority,
+  estimatedHours,
+};
+
 
     tasks = [...tasks, newTask];
     return cloneTask(newTask);
@@ -44,50 +47,66 @@ export function createTaskManager(seedTasks = []) {
 
   const getAllTasks = () => tasks.map(cloneTask);
 
-  const updateTask = (id, updates) => {
-    const index = tasks.findIndex((task) => task.id === id);
-    if (index === -1) {
-      return null;
+ const updateTask = (id, updates) => {
+  if (typeof id !== "number" || !Number.isFinite(id)) {
+    throw new Error("Task id must be a finite number.");
+  }
+  if (updates === null || typeof updates !== "object" || Array.isArray(updates)) {
+    throw new Error("Updates must be a non-null object.");
+  }
+
+  const index = tasks.findIndex((task) => task.id === id);
+  if (index === -1) {
+    return null;
+  }
+
+  const current = tasks[index];
+
+  let nextTitle = current.title;
+  if (updates.title !== undefined) {
+    if (typeof updates.title !== "string" || updates.title.trim().length === 0) {
+      throw new Error("Task title must be a non-empty string.");
     }
+    nextTitle = updates.title.trim();
+  }
 
-    const current = tasks[index];
-    const nextTitle =
-      updates.title !== undefined ? updates.title.trim() : current.title;
-    if (!nextTitle) {
-      throw new Error("Task title cannot be empty.");
+  let nextStatus = current.status;
+  if (updates.status !== undefined) {
+    if (typeof updates.status !== "string" || !ALLOWED_STATUSES.has(updates.status)) {
+      throw new Error(`Invalid status: ${updates.status}`);
     }
+    nextStatus = updates.status;
+  }
 
-    const nextStatus = updates.status !== undefined ? updates.status : current.status;
-    if (!ALLOWED_STATUSES.has(nextStatus)) {
-      throw new Error(`Invalid status: ${nextStatus}`);
+  let nextPriority = current.priority;
+  if (updates.priority !== undefined) {
+    if (typeof updates.priority !== "string" || !ALLOWED_PRIORITIES.has(updates.priority)) {
+      throw new Error(`Invalid priority: ${updates.priority}`);
     }
+    nextPriority = updates.priority;
+  }
 
-    const nextPriority =
-      updates.priority !== undefined ? updates.priority : current.priority;
-    if (!ALLOWED_PRIORITIES.has(nextPriority)) {
-      throw new Error(`Invalid priority: ${nextPriority}`);
+  let nextHours = current.estimatedHours;
+  if (updates.estimatedHours !== undefined) {
+    if (!Number.isFinite(updates.estimatedHours) || updates.estimatedHours < 0) {
+      throw new Error("estimatedHours must be a finite non-negative number.");
     }
+    nextHours = updates.estimatedHours;
+  }
 
-    const nextHours =
-      updates.estimatedHours !== undefined
-        ? updates.estimatedHours
-        : current.estimatedHours;
-    if (typeof nextHours !== "number" || Number.isNaN(nextHours) || nextHours < 0) {
-      throw new Error("estimatedHours must be a non-negative number.");
-    }
-
-    const updatedTask = {
-      ...current,
-      title: nextTitle,
-      status: nextStatus,
-      priority: nextPriority,
-      estimatedHours: nextHours,
-      id: current.id, 
-    };
-
-    tasks = tasks.map((task) => (task.id === id ? updatedTask : task));
-    return cloneTask(updatedTask);
+  const updatedTask = {
+    ...current,
+    title: nextTitle,
+    status: nextStatus,
+    priority: nextPriority,
+    estimatedHours: nextHours,
+    id: current.id,
   };
+
+  tasks = tasks.map((task) => (task.id === id ? updatedTask : task));
+  return cloneTask(updatedTask);
+};
+
 
   const deleteTask = (id) => {
     const exists = tasks.some((task) => task.id === id);
