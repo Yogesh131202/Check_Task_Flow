@@ -38,3 +38,19 @@ Q9. Can interfaces be extended multiple times?
 
 Q10. Can a type alias represent a union?
 => Yes—that is one of the main reasons to use a type alias instead of an interface
+
+Q11. What is the difference between union (|) and intersection (&) types?
+=> • Union (|): Represents an "OR" relationship. A value can be any one of the specified types (e.g., string | number).
+• Intersection (&): Represents an "AND" relationship. It combines multiple types into one, requiring the value to have all properties from every combined type.
+
+Q12. What is type narrowing in TypeScript?
+=> It is the process of refining a broad type (like a union) into a more specific type within a conditional block. Using checks like typeof, in, or instanceof, TypeScript automatically knows which specific type is active so you can safely access its properties without compiler errors.
+
+Q13. What is the purpose of the in operator?
+=> It acts as a type guard to check whether a specific property name exists on an object at runtime. In a union of object types, checking "permissions" in user narrows the type down to only the object types that contain that property.
+
+Q14. What is a discriminated union?
+=> It is a union of object types that all share a common, literal property (called a discriminant, such as status: "success" "|" "error"). Checking the value of that shared property tells TypeScript exactly which object shape you are dealing with.
+
+Q15. Why are discriminated unions useful when handling API responses?
+=> They enforce strict type safety and prevent impossible states. For example, TypeScript won't let you accidentally access response.data on a failed request or response.errorMessage on a successful one—it forces you to check the status property first and guarantees autocomplete for the exact payload of each state.
