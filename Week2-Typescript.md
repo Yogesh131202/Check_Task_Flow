@@ -18,6 +18,23 @@ unknown: Type-safe top type; accepts anything, but blocks operations until narro
 Prefer unknown for external inputs (JSON.parse, API responses); avoid any.
 
 Q5. What is the difference between void and never?
-=> void: Function returns nothing meaningful (usually undefined at runtime); callers can still ignore/use the return value.
-never: Value/state can never occur—functions that always throw, infinite loops, or exhaustive switch fallbacks.
-void = finishes with no useful value; never = never normally returns.
+=> void represents the absence of a useful return value, whereas never represents a value that cannot occur because execution never completes normally.
+
+Q6. Difference between interface and type.
+=> 
+What it can model -->	Object shapes, classes, callable/constructable signatures | Primitives, unions, intersections, tuples, mapped/conditional types, and objects
+Declaration merging -->	Yes — redeclaring the same name merges fields |	No — duplicate declarations cause a compile error
+Extending / combining -->	extends keyword	| & intersection (or extends in generics/constraints)
+
+Q7. What does extends do?
+=> extends creates a subtype relationship—inheriting members from a base type (or constraining a generic)
+
+Q8. Difference between optional and readonly properties.
+=> optional (?): The property may be omitted or undefined when constructing/passing an object. You can still mutate it later unless it's also readonly.
+readonly: The property must be present (unless also ?), and once initialized, TypeScript blocks reassigning it.
+
+Q9. Can interfaces be extended multiple times?
+=> Yes. TypeScript supports multiple interface inheritance using comma-separated parents, and you can also write multiple separate interfaces that each extend the same base interface.
+
+Q10. Can a type alias represent a union?
+=> Yes—that is one of the main reasons to use a type alias instead of an interface
