@@ -94,4 +94,4 @@ function getCompletedTasks(tasks: Task[]): Task[] {
   return tasks.filter(task => task.status === "completed");
 }
 
-console.log("Completed Tasks:", getCompletedTasks(initialTasks));
+console.log("Completed Tasks:", getCompletedTasks(initialTasks)); 

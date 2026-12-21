@@ -11,7 +11,7 @@
   // let taskId2: number = "21";
   // let taskPriority2: undefined = 3;
   // let taskCompletionStatus2: boolean = "true";
-  // let eastimatedHours2: number = true;
+  // let eastimatedHours2: number = true; 
 
   // challenge 3 
   function calculateTaskHours(
