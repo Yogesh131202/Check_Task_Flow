@@ -54,3 +54,26 @@ Q14. What is a discriminated union?
 
 Q15. Why are discriminated unions useful when handling API responses?
 => They enforce strict type safety and prevent impossible states. For example, TypeScript won't let you accidentally access response.data on a failed request or response.errorMessage on a successful one—it forces you to check the status property first and guarantees autocomplete for the exact payload of each state.
+
+
+Q16. What are generics in TypeScript, and why do we use them?
+=> Generics allow us to create reusable functions, interfaces, and classes that work with different data types while maintaining type safety.
+
+Q17. What is the difference between any and a generic type T?
+=> - any: Disables type checking.
+- T: Preserves type information and provides type safety.
+
+Q18. What is a generic constraint (extends)?
+=> A generic constraint restricts the types that can be passed to a generic by using extends.
+Example: T extends { id: number } ensures that T has a numeric id.
+
+Q19. What is the difference between optional and default parameters?
+=>  - Optional (age?: number): The parameter can be omitted and has no default value.
+- Default (age: number = 18): The parameter gets a default value if no argument is provided or undefined is passed.
+
+Q20. What is a generic interface?
+=> A generic interface uses a type parameter like T to support different data types while maintaining type safety.
+Example: interface ApiResponse<T> { data: T; }
+
+Q21. Why is T | undefined useful when retrieving an item from an array?
+=> It represents two possible outcomes: the matching item (T) or undefined if no matching item is found. This helps handle missing data safely.
