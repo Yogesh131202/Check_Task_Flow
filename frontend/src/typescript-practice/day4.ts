@@ -11,15 +11,20 @@ type Task = {
     title: string;
     priority: string;
     estimatedHours?: number;
+    completed?: boolean | undefined;
 };
 
+
+
 // challenge 2
-function createTask(title: string , priority: string = "medium", estimatedHours?: number): Task {
+let nextTaskId = 1;
+
+function createTask(title: string , priority: string = "medium", estimatedHours: number = 1): Task {
     return {
-        id: Math.floor(Math.random() * 1000),
+        id: nextTaskId++,
         title,
         priority,
-        estimatedHours  
+        estimatedHours
     };
 }
 createTask("Learn TypeScript");
@@ -29,12 +34,28 @@ createTask("Learn java", "high", 3);
 
 // challenge 3
 type taskfilter = (task: Task) => boolean;
+
 function filterTasksstatus(tasks: Task[], filter: taskfilter): Task[] {
-    return tasks.filter(filter);
+  return tasks.filter(filter);
 }
+
 function isHighPriority(task: Task): boolean {
-    return task.priority === "high";
-};
+  return task.priority === "high";
+}
+
+function isCompleted(task: Task): boolean {
+  return Boolean(task.completed);
+}
+
+const sampleTasks: Task[] = [
+  { id: 1, title: "Draft PRD", priority: "high", estimatedHours: 2, completed: false },
+  { id: 2, title: "Fix login bug", priority: "medium", estimatedHours: 1, completed: true },
+  { id: 3, title: "Ship release", priority: "high", estimatedHours: 3, completed: true },
+];
+
+const highPriorityTasks = filterTasksstatus(sampleTasks, isHighPriority);
+const completedTasks = filterTasksstatus(sampleTasks, isCompleted);
+
 
 // clallenge 4
 function getFirstItem<T>(items: T[]): T | undefined {
