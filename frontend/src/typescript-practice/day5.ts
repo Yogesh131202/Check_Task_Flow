@@ -35,14 +35,14 @@ const taskSummary: tasksummary = {
   status: "pending"
 };
 
-type taskDetails = Omit<Task, "description">;
+type taskDetails = Omit<Task, "id">;
 
 const taskDetails: taskDetails = {
-  id: 1,
   title: "Details Task",
   status: "pending",
   priority: "high",
-  estimatedHours: 5
+  estimatedHours: 5,
+  description: "test"
 };
 
 // challenge 3
@@ -105,13 +105,17 @@ interface RegularUser {
   role: "user" | "guest";
 }
 
-type isAdminUser = AdminUser | RegularUser;
+type User = AdminUser | RegularUser;
 
-function displayUserRole(user: isAdminUser): void {
-  if ("role" in user) {
-    console.log(`User ${user.name} has role: ${user.role}`);
+function isAdminUser(user: User): user is AdminUser {
+  return user.role === "admin" || user.role === "super-admin";
+}
+
+function displayUserRole(user: User): void {
+ if (isAdminUser(user)) {
+    console.log(`${user.name} is an AdminUser with role: ${user.role}`);
   } else {
-    console.log(`User ${user.name} has no specific role.`);
+    console.log(`${user.name} is a RegularUser with role: ${user.role}`);
   }
 }
 

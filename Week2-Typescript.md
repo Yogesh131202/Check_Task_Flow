@@ -73,7 +73,45 @@ Q19. What is the difference between optional and default parameters?
 
 Q20. What is a generic interface?
 => A generic interface uses a type parameter like T to support different data types while maintaining type safety.
-Example: interface ApiResponse<T> { data: T; }
+Example: interface ApiResponse<T> { data: T; }  
 
 Q21. Why is T | undefined useful when retrieving an item from an array?
 => It represents two possible outcomes: the matching item (T) or undefined if no matching item is found. This helps handle missing data safely.
+
+Q22. What are Utility Types in TypeScript?
+=> Utility types are built-in generic types that help transform existing types without creating new types from scratch.
+Examples: Partial, Required, Pick, Omit, Readonly, Record.
+
+Q23. Difference between Partial<T> and Required<T>?
+=> - Partial<T> – Makes all properties optional.
+- Required<T> – Makes all properties mandatory.
+
+Q24. Difference between Pick<T, K> and Omit<T, K>?
+=> - Pick<T, K> – Selects specific properties from an existing type.
+- Omit<T, K> – Excludes specific properties from an existing type.
+
+Q25. What is Record<K, T>?
+=> Record<K, T> creates an object type with keys of type K and values of type T.
+
+
+Q26. Difference between keyof and typeof?
+=> - keyof – Extracts the property names of an object type as a union of string, number, or symbol literal types.
+- typeof – Gets the type of an existing variable or value.
+
+Q27. What is a Custom Type Guard, and why do we use it?
+=> A custom type guard is a function that checks a value's type and uses a type predicate (value is Type) to help TypeScript narrow that value to a specific type.
+
+Why do we use it?
+- To narrow down union types.
+- To improve type safety.
+- To access type-specific properties safely.
+
+Concept	Main purpose --->
+Partial<T> =>	Makes all properties optional
+Required<T> =>	Makes all properties mandatory
+Pick<T, K> =>	Selects specific properties
+Omit<T, K> =>	Removes specific properties
+Record<K, T> =>	Creates an object type
+keyof	=> Extracts property keys
+typeof =>	Gets the type of a value
+Custom Type Guard	 => Narrows down a type
