@@ -115,3 +115,20 @@ Record<K, T> =>	Creates an object type
 keyof	=> Extracts property keys
 typeof =>	Gets the type of a value
 Custom Type Guard	 => Narrows down a type
+
+
+Q28. Why do we use unknown instead of any in error handling?
+=> unknown is safer because it requires type checking before accessing properties, whereas any disables type checking.
+
+Q29. What is the purpose of Promise<T> in TypeScript?
+=> Promise<T> represents an asynchronous operation that will return a value of type T in the future.
+
+Q30. What is the difference between ApiResponse<T> and ApiResult<T>?
+=> - ApiResponse<T> defines the structure of an API response.
+- ApiResult<T> represents either a successful result or an error using a union type.
+
+Q31. Why should API request and response types be separated?
+=> Because the data sent to the backend and the data received from the backend can be different. Separating them improves type safety and maintainability.
+
+Q32. What is the benefit of creating a reusable service layer?
+=> It separates API logic from UI components, avoids code duplication, and makes the application easier to maintain and test.
