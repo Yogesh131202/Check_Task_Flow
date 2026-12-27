@@ -2,7 +2,7 @@
 
 Q1. What is TypeScript, and how is it different from JavaScript?
 => Superset of JS adding static types, interfaces, and compile-time checks; compiles/transpiles to JS.
-   TS catches bugs before runtime and improves IDE tooling; JS is what actually runs.
+TS catches bugs before runtime and improves IDE tooling; JS is what actually runs.
 
 Q2. What is the difference between static typing and dynamic typing?
 => Static = earlier errors, stricter contracts; Dynamic = faster scripting, risk of runtime TypeError.
@@ -21,10 +21,10 @@ Q5. What is the difference between void and never?
 => void represents the absence of a useful return value, whereas never represents a value that cannot occur because execution never completes normally.
 
 Q6. Difference between interface and type.
-=> 
-What it can model -->	Object shapes, classes, callable/constructable signatures | Primitives, unions, intersections, tuples, mapped/conditional types, and objects
-Declaration merging -->	Yes — redeclaring the same name merges fields |	No — duplicate declarations cause a compile error
-Extending / combining -->	extends keyword	| & intersection (or extends in generics/constraints)
+=>
+What it can model --> Object shapes, classes, callable/constructable signatures | Primitives, unions, intersections, tuples, mapped/conditional types, and objects
+Declaration merging --> Yes — redeclaring the same name merges fields | No — duplicate declarations cause a compile error
+Extending / combining --> extends keyword | & intersection (or extends in generics/constraints)
 
 Q7. What does extends do?
 => extends creates a subtype relationship—inheriting members from a base type (or constraining a generic)
@@ -55,12 +55,12 @@ Q14. What is a discriminated union?
 Q15. Why are discriminated unions useful when handling API responses?
 => They enforce strict type safety and prevent impossible states. For example, TypeScript won't let you accidentally access response.data on a failed request or response.errorMessage on a successful one—it forces you to check the status property first and guarantees autocomplete for the exact payload of each state.
 
-
 Q16. What are generics in TypeScript, and why do we use them?
 => Generics allow us to create reusable functions, interfaces, and classes that work with different data types while maintaining type safety.
 
 Q17. What is the difference between any and a generic type T?
 => - any: Disables type checking.
+
 - T: Preserves type information and provides type safety.
 
 Q18. What is a generic constraint (extends)?
@@ -68,12 +68,13 @@ Q18. What is a generic constraint (extends)?
 Example: T extends { id: number } ensures that T has a numeric id.
 
 Q19. What is the difference between optional and default parameters?
-=>  - Optional (age?: number): The parameter can be omitted and has no default value.
+=> - Optional (age?: number): The parameter can be omitted and has no default value.
+
 - Default (age: number = 18): The parameter gets a default value if no argument is provided or undefined is passed.
 
 Q20. What is a generic interface?
 => A generic interface uses a type parameter like T to support different data types while maintaining type safety.
-Example: interface ApiResponse<T> { data: T; }  
+Example: interface ApiResponse<T> { data: T; }
 
 Q21. Why is T | undefined useful when retrieving an item from an array?
 => It represents two possible outcomes: the matching item (T) or undefined if no matching item is found. This helps handle missing data safely.
@@ -84,38 +85,40 @@ Examples: Partial, Required, Pick, Omit, Readonly, Record.
 
 Q23. Difference between Partial<T> and Required<T>?
 => - Partial<T> – Makes all properties optional.
+
 - Required<T> – Makes all properties mandatory.
 
 Q24. Difference between Pick<T, K> and Omit<T, K>?
 => - Pick<T, K> – Selects specific properties from an existing type.
+
 - Omit<T, K> – Excludes specific properties from an existing type.
 
 Q25. What is Record<K, T>?
 => Record<K, T> creates an object type with keys of type K and values of type T.
 
-
 Q26. Difference between keyof and typeof?
 => - keyof – Extracts the property names of an object type as a union of string, number, or symbol literal types.
+
 - typeof – Gets the type of an existing variable or value.
 
 Q27. What is a Custom Type Guard, and why do we use it?
 => A custom type guard is a function that checks a value's type and uses a type predicate (value is Type) to help TypeScript narrow that value to a specific type.
 
 Why do we use it?
+
 - To narrow down union types.
 - To improve type safety.
 - To access type-specific properties safely.
 
-Concept	Main purpose --->
-Partial<T> =>	Makes all properties optional
-Required<T> =>	Makes all properties mandatory
-Pick<T, K> =>	Selects specific properties
-Omit<T, K> =>	Removes specific properties
-Record<K, T> =>	Creates an object type
-keyof	=> Extracts property keys
-typeof =>	Gets the type of a value
-Custom Type Guard	 => Narrows down a type
-
+Concept Main purpose --->
+Partial<T> => Makes all properties optional
+Required<T> => Makes all properties mandatory
+Pick<T, K> => Selects specific properties
+Omit<T, K> => Removes specific properties
+Record<K, T> => Creates an object type
+keyof => Extracts property keys
+typeof => Gets the type of a value
+Custom Type Guard => Narrows down a type
 
 Q28. Why do we use unknown instead of any in error handling?
 => unknown is safer because it requires type checking before accessing properties, whereas any disables type checking.
@@ -125,6 +128,7 @@ Q29. What is the purpose of Promise<T> in TypeScript?
 
 Q30. What is the difference between ApiResponse<T> and ApiResult<T>?
 => - ApiResponse<T> defines the structure of an API response.
+
 - ApiResult<T> represents either a successful result or an error using a union type.
 
 Q31. Why should API request and response types be separated?
@@ -132,3 +136,21 @@ Q31. Why should API request and response types be separated?
 
 Q32. What is the benefit of creating a reusable service layer?
 => It separates API logic from UI components, avoids code duplication, and makes the application easier to maintain and test.
+
+Q33. What is the difference between an interface and a class in TypeScript?
+=> An interface defines the structure and type contract of an object, whereas a class provides implementation
+and can create objects using the new keyword.
+
+Q34. Why do we use private properties in a class?
+=> Private properties restrict direct access from outside the class and protect internal data from unintended
+modifications.
+
+Q35. What is encapsulation?
+=> Encapsulation is an OOP concept that combines data and methods inside a class while restricting direct
+access to internal data using access modifiers.
+
+Q36. What is the difference between undefined, null, and void?
+=> undefined means a variable has been declared but has not been assigned a value. null represents an intentional absence of a value. void indicates that a function does not return a meaningful value.
+
+Q37. How does TypeScript help maintain a large application?
+=> TypeScript provides static type checking, interfaces, generics, and better IDE support. It helps detect errors during development, improves code readability, and makes large applications easier to maintain.
