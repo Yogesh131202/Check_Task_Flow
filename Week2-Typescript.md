@@ -154,3 +154,80 @@ Q36. What is the difference between undefined, null, and void?
 
 Q37. How does TypeScript help maintain a large application?
 => TypeScript provides static type checking, interfaces, generics, and better IDE support. It helps detect errors during development, improves code readability, and makes large applications easier to maintain.
+
+
+
+
+
+
+--------------------------------------- TypeScript Cheet Sheet Notes -----------------------------------------------
+
+1. TypeScript fundamentals
+
+TypeScript =>	JavaScript with static type checking.
+Static typing => Checks types during development/compilation.
+Type inference	=> TypeScript automatically determines a variable's type. 
+any =>	Disables type checking.
+unknown	=> Requires type checking before using the value.
+void =>	Function doesn't return a meaningful value.
+never =>	Represents values that never occur or functions that don't complete normally.
+Type assertion =>	Tells TypeScript to treat a value as a particular type; doesn't perform runtime conversion.
+
+2. Interfaces and types
+
+Interface => Defines the structure of an object.
+Type alias => Gives a name to any type, including unions and primitives.
+extends	=> Inherits or extends an existing type/interface.
+?	=> Makes a property optional.
+readonly	=> Prevents reassignment through that property in TypeScript.
+
+
+
+3. Union, intersection and narrowing
+
+Union => A \| B	Value can be A or B.
+Intersection => A & B	Combines requirements of A and B.
+Narrowing =>	Reduces a broad type to a more specific type.
+typeof =>	Checks primitive types at runtime or derives a type from a value in type position.
+in =>	Checks whether an object contains a property.
+Discriminated union	=> Uses a common literal property to distinguish union members.
+
+4. Functions and generics
+
+Generics =>	Create reusable, type-safe functions, interfaces and classes.
+T =>	Represents a type parameter.
+T extends =>	Restricts a generic to a particular structure or type.
+Optional parameter =>	May be omitted.
+Default parameter =>	Uses a default value when omitted or passed as undefined.
+Promise<T> =>	Represents an asynchronous operation that resolves to T.
+
+
+5. Utility types 
+
+Partial<T> =>	Makes all properties optional.
+Required<T> =>	Makes all properties required.
+Pick<T, K> =>	Selects specific properties.
+Omit<T, K>	=> Excludes specific properties.
+Record<K, T> =>	Creates an object type with keys K and values T.
+Readonly<T> =>	Makes all properties readonly.
+
+
+6. Advanced TypeScript
+
+keyof =>	Produces a union of an object's property keys.
+typeof	=> Derives a type from an existing value in a type position.
+Type guard =>	A check that narrows a value's type.
+Type predicate =>	value is Type tells TypeScript the result of a guard.
+as =>	Type assertion.
+ApiResponse<T> =>	Reusable generic API response structure.
+
+
+7. Real project concepts
+
+Service layer =>	Separates business/API logic from UI components.
+Request type =>	Defines data sent to the backend.
+Response type	=> Defines data received from the backend.
+Encapsulation =>	Protects internal data and exposes controlled methods.
+private	=> Restricts access to class members.
+Class =>	Provides implementation and creates objects.
+Interface vs class =>	Interface defines a contract; class implements behavior.

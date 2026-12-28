@@ -1,4 +1,4 @@
-import { createTaskIdGenerator } from "../../backend/src/utils/taskId";
+import { createTaskIdGenerator } from "../../learning/javascript-practice/taskId";
 import initialTasks from "./data/initialTasks";
 import { createTaskManager } from "./services/taskManager.js";
 
