@@ -144,6 +144,8 @@ class TaskManager {
 
   // CHALLENGE 4: STATISTICS
 
+  
+
   getStatistics(): TaskStatistics {
     return {
       total: this.tasks.length,
@@ -201,8 +203,6 @@ function isAdmin(user: User): user is AdminUser {
 
 const manager = new TaskManager();
 
-console.log("\n========== ADD TASKS ==========");
-
 const task1 = manager.addTask({
   title: "Learn TypeScript",
   description: "Practice interfaces and classes",
@@ -237,8 +237,6 @@ console.log("Added Tasks:", manager.getAllTasks());
 
 
 // Get task by ID
-
-console.log("\n========== GET TASK ==========");
 
 console.log("Task 1:", manager.getTaskById(1));
 console.log("Nonexistent:", manager.getTaskById(100));
@@ -309,8 +307,6 @@ console.log(
 
 // Searching uppercase and lowercase
 
-console.log("\n========== SEARCHING ==========");
-
 console.log(
   "Lowercase Search:",
   manager.searchTasks("typescript")
@@ -323,17 +319,8 @@ console.log(
 
 
 // Statistics after modifications
-
-console.log("\n========== STATISTICS ==========");
-
 console.log(manager.getStatistics());
 
-
-// ============================================
-// GENERIC FUNCTION TEST
-// ============================================
-
-console.log("\n========== GENERICS ==========");
 
 const users: User[] = [
   {
@@ -358,12 +345,6 @@ console.log(
   getItemById(users, 100)
 );
 
-
-// ============================================
-// TYPE GUARD TEST
-// ============================================
-
-console.log("\n========== TYPE GUARDS ==========");
 
 const admin: AdminUser = {
   id: 101,
