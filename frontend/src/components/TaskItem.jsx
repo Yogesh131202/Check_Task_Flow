@@ -10,7 +10,7 @@ const STATUS_STYLES = {
   pending: "bg-neutral-800 text-neutral-300",
 };
 
-function TaskItem({ task }) {
+function TaskItem({ task , onCompleteTask }) {
   const isCompleted = task.status === "completed";
 
   return (
