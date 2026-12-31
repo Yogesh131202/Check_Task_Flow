@@ -1,11 +1,11 @@
+
 import { useCallback, useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { TaskStats } from "./components/TaskStats";
 import { TaskList } from "./components/TaskList";
-import initialTasks from "./data/initialTasks";
 import { TaskTimer } from "./components/TaskTimer";
+import { TaskForm } from "./components/TaskForm";
 import { fetchTasks } from "./services/mockTaskApi";
-
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -41,6 +41,19 @@ function App() {
     };
   }, [loadTasks]);
 
+  const addTask = (taskData) => {
+    const newTask = {
+      id:
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+      ...taskData,
+      status: "pending",
+    };
+
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+  };
+
   const handleCompleteTask = (taskId) => {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
@@ -67,6 +80,10 @@ function App() {
           </button>
         </div>
 
+        <div className="mb-6">
+          <TaskForm onAddTask={addTask} />
+        </div>
+
         {loading ? (
           <p className="rounded-lg border border-neutral-800 bg-neutral-950 p-6 text-sm text-neutral-300">
             Loading tasks...
@@ -91,3 +108,4 @@ function App() {
 }
 
 export default App;
+

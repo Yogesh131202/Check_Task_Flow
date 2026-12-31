@@ -13,7 +13,8 @@ export function TaskTimer() {
 
   return (
     <div className="rounded-lg border border-neutral-800 bg-neutral-950 px-3.5 py-2 text-xs text-neutral-300 tabular-nums">
-      Session timer: <span className="font-semibold text-white">{seconds}s</span>
+      Session timer:{" "}
+      <span className="font-semibold text-white">{seconds}s</span>
     </div>
   );
 }

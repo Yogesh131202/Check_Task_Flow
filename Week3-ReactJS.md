@@ -77,4 +77,32 @@ Q23. Why can't we make the useEffect callback itself async?
 Q24. What is the purpose of loading and error states when fetching API data?
  => Loading state gives users immediate feedback (like spinners or skeletons) and prevents duplicate actions while the request is in flight; error state catches failures so you can show clear recovery options instead of a blank screen or crash.
 
- 
+Q25. What are controlled components in React?
+=> Controlled components are form elements (<input>, <select>, <textarea>) whose current values are driven by React state via value (or checked) and updated through event handlers like onChange, making React the single source of truth.
+
+Q26. What is the difference between controlled and uncontrolled components?
+=> Controlled components store input values in React state and update them on every change, whereas uncontrolled components let the DOM hold the value internally (often initialized with defaultValue) and read it on demand using a ref or FormData.
+
+Q27. Why do we use onChange in React forms?
+=> onChange captures user edits as they happen so you can sync the new value into state, run live validation, enable/disable buttons, or format input before re-rendering.
+
+Q28. What is the purpose of onSubmit?
+=> onSubmit handles form submission triggered by clicking a submit button or pressing Enter in an input, giving you one central place to validate data, send it to parent state or an API, and reset the form.
+
+Q29. Why do we use e.preventDefault()?
+=> By default, submitting an HTML form triggers a browser page reload (or navigation), which wipes out React state; e.preventDefault() stops that default behavior so JavaScript can handle submission cleanly.
+
+Q30. How can we manage multiple input fields using one state object?
+=> Store all fields in a single object (e.g., { title: "", priority: "medium", estimatedHours: 1 }), give each input a matching name attribute, and update it with computed property names: setFormData(prev => ({ ...prev, [e.target.name]: e.target.value })).
+
+Q31. Why should we use the spread operator when updating form state?
+=> Spreading prev copies all unchanged fields into a new object while overriding only the edited field, preserving immutability so React detects the state change and never drops sibling values.
+
+Q32. What is client-side form validation?
+=> Client-side validation checks user input in the browser—before submitting to a server—using rules like required fields, minimum length, or numeric ranges to give instant feedback and avoid unnecessary network calls.
+
+Q33. What is the difference between value and defaultValue?
+=> value locks an input to React state (controlled) and must pair with an update handler to stay editable, while defaultValue only sets the initial DOM value on mount (uncontrolled) and lets the browser manage later edits.
+
+Q34. Why should we reset form fields after successful submission?
+=> Resetting clears stale inputs and validation errors, signals that the submission succeeded, and prevents accidental duplicate entries if the user clicks submit again.
